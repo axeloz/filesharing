@@ -17,7 +17,7 @@ class Bundle extends Model
     public $incrementing = false;
 
     public $fillable = [
-        'user_username',
+        'user_uuid',
         'created_at',
         'completed',
         'expiry',
@@ -67,7 +67,7 @@ class Bundle extends Model
         $table->string('preview_link')->nullable();
         $table->string('download_link')->nullable();
         $table->string('deletion_link')->nullable();
-        $table->string('user_username')->nullable();
+        $table->string('user_uuid')->nullable();
     }
 
     public function files(): HasMany

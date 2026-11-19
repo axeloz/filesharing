@@ -7,18 +7,18 @@
 	document.addEventListener('alpine:init', () => {
 		Alpine.data('login', () => ({
 			user: {
-				login: null,
+				email: null,
 				password: null
 			},
 			error: null,
 
 			loginUser: function() {
 				errors = false
-				document.getElementById('user-login').setCustomValidity('')
+				document.getElementById('user-email').setCustomValidity('')
 				document.getElementById('user-password').setCustomValidity('')
 
-				if (this.user.login == null || this.user.login == '') {
-					document.getElementById('user-login').setCustomValidity('Field is required')
+				if (this.user.email == null || this.user.email == '') {
+					document.getElementById('user-email').setCustomValidity('Field is required')
 					errors = true
 				}
 
@@ -35,7 +35,7 @@
 					url: BASE_URL+'/login',
 					method: 'POST',
 					data: {
-						login: this.user.login,
+						email: this.user.email,
 						password: this.user.password
 					}
 				})
@@ -73,11 +73,11 @@
 				</p>
 
 				<input
-					x-model="user.login"
+					x-model="user.email"
 					class="w-full p-0 bg-transparent text-slate-700 h-8 py-1 rounded-none border-b border-purple-300 outline-none invalid:border-b-red-500 invalid:bg-red-50"
-					type="text"
-					name="login"
-					id="user-login"
+					type="email"
+					name="email"
+					id="user-email"
 					maxlength="40"
 					@keyup.enter="loginUser()"
 				/>

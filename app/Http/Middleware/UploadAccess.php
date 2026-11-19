@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Helpers\Upload;
-use App\Helpers\Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class UploadAccess
@@ -26,7 +26,7 @@ class UploadAccess
 		}
 
 		// Checking credentials auth
-		if (Auth::isLogged()) {
+		if (Auth::check()) {
 			return $next($request);
 		}
 

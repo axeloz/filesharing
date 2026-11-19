@@ -4,7 +4,7 @@ namespace App\Helpers;
 
 use Exception;
 use Illuminate\Support\Facades\Storage;
-use App\Helpers\Auth;
+use Illuminate\Support\Facades\Auth;
 
 class Upload {
 
@@ -125,7 +125,7 @@ class Upload {
 	public static function canUpload(String $current_ip):Bool {
 
 		// First, we check if anonymous upload is allowed. If not, user must be logged in.
-		if (config('sharing.anonymous_upload_allowed') === false && ! Auth::isLogged()) {
+		if (config('sharing.anonymous_upload_allowed') === false && ! Auth::check()) {
 			return false;
 		}
 

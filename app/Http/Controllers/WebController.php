@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Helpers\Auth;
 use Exception;
 use Illuminate\Http\Request;
 use App\Http\Resources\BundleResource;
@@ -10,14 +9,15 @@ use App\Models\Bundle;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 
 class WebController extends Controller
 {
     public function homepage(): View
     {
         // Getting user bundles
-        if (Auth::isLogged()) {
-            $bundles = Auth::getLoggedUserDetails()->bundles;
+        if (Auth::check()) {
+            $bundles = Auth::user()->bundles;
             if (! empty($bundles) && $bundles->count() > 0) {
                 $bundles = BundleResource::collection($bundles) ;
             }
@@ -38,28 +38,23 @@ class WebController extends Controller
         abort_if(! $request->ajax(), 403);
 
         $request->validate([
-            'login'		=> 'required|alpha_num|min:4|max:40',
+            'email'		=> 'required|email',
             'password'	=> 'required|min:5|max:100'
         ]);
 
-        try {
-            if (true === Auth::loginUser($request->login, $request->password)) {
-                return response()->json([
-                    'result'	=> true,
-                ]);
-            }
-        } catch (Exception $e) {
+       	if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+            $request->session()->regenerate();
+
+            return response()->json([
+                'result'	=> true,
+            ]);
+        }
+        else {
             return response()->json([
                 'result'	=> false,
                 'message'	=> __('app.auth-failed')
             ], 403);
         }
-
-        // This should never happen
-        return response()->json([
-            'result'	=> false,
-            'message'	=> 'Unexpected error'
-        ], 500);
     }
 
     public function newBundle(Request $request): JsonResponse
@@ -70,13 +65,13 @@ class WebController extends Controller
         // Aborting if owner token is missing
         abort_if(empty($request->header('X-Upload-Auth')), 422);
 
-        if (Auth::isLogged()) {
-            $user = Auth::getLoggedUserDetails();
+        if (Auth::check()) {
+            $user = Auth::user();
         }
 
         try {
             $bundle = new Bundle([
-                'user_username'	=> $user->username ?? null,
+                'user_uuid'		=> $user->uuid ?? null,
                 'created_at'	=> time(),
                 'completed' 	=> false,
                 'expiry'		=> config('sharing.default-expiry', 86400),

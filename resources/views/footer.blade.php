@@ -1,14 +1,12 @@
 <footer class="relative mt-5 h-6 text-xs">
-	@if (App\Helpers\Auth::isLogged())
+	@auth
 		<span class="ml-3  text-slate-600">
 			@lang('app.you-are-logged-in', [
-				'username' => App\Helpers\Auth::getLoggedUserDetails()['username']
+				'username' => auth()->user()->username
 			])
 		</span>
 		[<a href="{{ route('logout') }}" class="text-primary hover:underline">@lang('app.logout')</a>]
-
-
-	@endif
+	@endauth
 
 	<div class="absolute right-0 top-0 text-[.7rem] text-slate-100 text-right px-2 py-1 bg-primary rounded-tl-lg">
 		@if (defined('RELEASE'))

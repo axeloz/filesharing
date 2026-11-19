@@ -5,12 +5,12 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use \Orbit\Concerns\Orbital;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Filament\Models\Contracts\HasName;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser, HasName
 {
     use Orbital;
 
@@ -20,8 +20,12 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+    	'uuid',
+    	'email',
         'username',
         'password',
+        'remember_token',
+        'is_admin',
     ];
 
     /**
@@ -42,7 +46,7 @@ class User extends Authenticatable
 
 	public function getKeyName(): string
 	{
-		return 'username';
+		return 'uuid';
 	}
 
 	public function getIncrementing(): bool
@@ -50,15 +54,28 @@ class User extends Authenticatable
 		return false;
 	}
 
+	public function getFilamentName(): string {
+		return $this->username;
+	}
+
 	public static function schema(Blueprint $table): void
 	{
+		$table->uuid('uuid');
+		$table->string('email');
 		$table->string('username');
 		$table->string('password');
+		$table->string('remember_token')->nullable();
+		$table->tinyInteger('is_admin')->nullable();
 		$table->timestamp('connected_at')->nullable();
 	}
 
 	public function bundles(): HasMany {
 		return $this->hasMany(Bundle::class);
 	}
+
+	public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->is_admin === 1;
+    }
 
 }
