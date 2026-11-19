@@ -15,6 +15,4 @@
 			</div>
 		</h1>
 	</div>
-
-
 </header>
