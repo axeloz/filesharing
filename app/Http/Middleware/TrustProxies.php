@@ -25,4 +25,16 @@ class TrustProxies extends Middleware
         Request::HEADER_X_FORWARDED_PORT |
         Request::HEADER_X_FORWARDED_PROTO |
         Request::HEADER_X_FORWARDED_AWS_ELB;
+
+
+
+    public function __construct()
+    {
+        // Read comma-separated IPs from .env
+        $this->proxies =
+            env('TRUSTED_PROXIES')
+            ? explode(',', env('TRUSTED_PROXIES'))
+            : []
+        ;
+    }
 }
