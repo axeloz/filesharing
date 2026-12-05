@@ -16,16 +16,15 @@ class UserForm
                 TextInput::make('email')
                     ->label('Email address')
                     ->email()
+                    ->unique()
                     ->required(),
                 TextInput::make('username')
+                    ->unique()
                     ->required(),
                 TextInput::make('password')
-                    ->password()
-                    ->required(),
+                    ->password(),
                 Toggle::make('is_admin')
                     ->inline(false),
-                DateTimePicker::make('connected_at')
-                	->readOnly(),
             ]);
     }
 }
