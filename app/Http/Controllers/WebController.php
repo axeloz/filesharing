@@ -10,6 +10,7 @@ use App\Models\Bundle;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 
 class WebController extends Controller
 {
@@ -82,9 +83,9 @@ class WebController extends Controller
                 'expiry'		=> config('sharing.default-expiry', 86400),
                 'expires_at'	=> null,
                 'password'  	=> null,
-                'slug'			=> substr(sha1(uniqid('slug_', true)), 0, rand(35, 40)),
+                'slug'			=> 'bundle_' . Str::random(rand(35, 40)),
                 'owner_token'	=> $request->header('X-Upload-Auth'),
-                'preview_token'	=> substr(sha1(uniqid('preview_', true)), 0, 15),
+                'preview_token'	=> 'preview_' . Str::random(rand(30,40)),
                 'fullsize'		=> 0,
                 'title'			=> null,
                 'description'	=> null,
