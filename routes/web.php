@@ -24,7 +24,9 @@ Public route for login
 */
 Route::controller(WebController::class)->group(function () {
     Route::get('/login', 'login')->name('login');
-    Route::post('/login', 'doLogin')->name('login.post');
+    Route::middleware('throttle:5,1')->group(function() {
+    	Route::post('/login', 'doLogin')->name('login.post');
+    });
     Route::get('/logout', 'logout')->name('logout');
 });
 
