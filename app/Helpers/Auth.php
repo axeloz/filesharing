@@ -34,6 +34,9 @@ class Auth {
 				throw new Exception('Invalid password');
 			}
 
+			// Regenerating session ID
+			session()->regenerate();
+
 			// OK, user's credentials are OK
 			session()->put('username', $username);
 			session()->put('authenticated', true);
