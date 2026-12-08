@@ -13,3 +13,9 @@
   --color-primary-superlight: rgb(216 180 254);
   --text-xs: 0.80rem;
 }
+
+@layer {
+	.dropzone.dz-started .dz-message {
+		display: block !important;;
+	}
+}
