@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Helpers\Auth;
 use Exception;
-use Illuminate\Http\Request;
-use App\Http\Resources\BundleResource;
+use App\Helpers\Auth;
 use App\Models\Bundle;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Contracts\View\View;
+use App\Http\Resources\BundleResource;
 
 class WebController extends Controller
 {
@@ -27,40 +26,6 @@ class WebController extends Controller
         return view('homepage', [
             'bundles'	=> $bundles ?? []
         ]);
-    }
-
-    public function login(): View
-    {
-        return view('login');
-    }
-
-    public function doLogin(Request $request): JsonResponse
-    {
-        abort_if(! $request->ajax(), 403);
-
-        $request->validate([
-            'login'		=> 'required|alpha_num|min:4|max:40',
-            'password'	=> 'required|min:5|max:100'
-        ]);
-
-        try {
-            if (true === Auth::loginUser($request->login, $request->password)) {
-                return response()->json([
-                    'result'	=> true,
-                ]);
-            }
-        } catch (Exception $e) {
-            return response()->json([
-                'result'	=> false,
-                'message'	=> __('app.auth-failed')
-            ], 403);
-        }
-
-        // This should never happen
-        return response()->json([
-            'result'	=> false,
-            'message'	=> 'Unexpected error'
-        ], 500);
     }
 
     public function newBundle(Request $request): JsonResponse
@@ -83,9 +48,9 @@ class WebController extends Controller
                 'expiry'		=> config('sharing.default-expiry', 86400),
                 'expires_at'	=> null,
                 'password'  	=> null,
-                'slug'			=> 'bundle_' . Str::random(rand(35, 40)),
+                'slug'			=> 'b_' . Str::random(rand(35, 40)),
                 'owner_token'	=> $request->header('X-Upload-Auth'),
-                'preview_token'	=> 'preview_' . Str::random(rand(30,40)),
+                'preview_token'	=> 'p_' . Str::random(rand(30,40)),
                 'fullsize'		=> 0,
                 'title'			=> null,
                 'description'	=> null,
@@ -96,7 +61,7 @@ class WebController extends Controller
 
             return response()->json([
                 'result'	=> true,
-                'redirect'	=> route('upload.create.show', ['bundle' => $bundle->slug]),
+                'redirect'	=> route('bundle.edit', ['bundle' => $bundle->slug]),
                 'bundle'	=> new BundleResource($bundle)
             ]);
         } catch (Exception $e) {
@@ -107,9 +72,12 @@ class WebController extends Controller
         }
     }
 
-    public function logout(Request $request): RedirectResponse
+    public function editBundle(Request $request, Bundle $bundle): View
     {
-        Auth::logout();
-        return redirect()->route('homepage');
+        return view('upload', [
+            'bundle_slug' => $bundle->slug,
+            'baseUrl'     => config('app.url')
+        ]);
     }
+
 }

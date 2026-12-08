@@ -78,7 +78,7 @@
 
 			redirectToBundle: function() {
 				if (this.currentBundle != null) {
-					window.location.href = BASE_URL+'/upload/'+this.currentBundle
+					window.location.href = BASE_URL+'/b/'+this.currentBundle
 				}
 			},
 

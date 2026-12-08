@@ -16,15 +16,9 @@ use App\Models\File;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 
-class UploadController extends Controller
+class BundleController extends Controller
 {
-    public function createBundle(Request $request, Bundle $bundle): View
-    {
-        return view('upload', [
-            'bundle_slug' => $bundle->slug,
-            'baseUrl'     => config('app.url')
-        ]);
-    }
+
 
     public function getBundleDetails(Bundle $bundle): JsonResponse
     {
@@ -163,7 +157,7 @@ class UploadController extends Controller
             $bundle->fullsize		= $size;
             $bundle->preview_link	= route('bundle.preview', ['bundle' => $bundle, 'auth' => $bundle->preview_token]);
             $bundle->download_link	= route('bundle.zip.download', ['bundle' => $bundle, 'auth' => $bundle->preview_token]);
-            $bundle->deletion_link	= route('upload.bundle.delete', ['bundle' => $bundle]);
+            $bundle->deletion_link	= route('api.bundle.delete', ['bundle' => $bundle]);
             $bundle->save();
 
             return response()->json(new BundleResource($bundle));

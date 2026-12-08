@@ -3,9 +3,8 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\WebController;
-use App\Http\Controllers\UploadController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DownloadController;
-use App\Http\Middleware\UploadAccess;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,7 +21,7 @@ use App\Http\Middleware\UploadAccess;
 /**
 Public route for login
 */
-Route::controller(WebController::class)->group(function () {
+Route::controller(AuthController::class)->group(function () {
     Route::get('/login', 'login')->name('login');
     Route::middleware('throttle:5,1')->group(function() {
     	Route::post('/login', 'doLogin')->name('login.post');
@@ -33,28 +32,16 @@ Route::controller(WebController::class)->group(function () {
 /**
 Upload routes
 */
-Route::middleware(['can.upload'])->group(function () {
-    Route::get('/', [WebController::class, 'homepage'])->name('homepage');
-    Route::post('/new', [WebController::class, 'newBundle'])->name('bundle.new');
-
-    Route::prefix('/upload/{bundle}')->controller(UploadController::class)->name('upload.')->group(function () {
-        Route::get('/', 'createBundle')->name('create.show');
-
-        Route::middleware(['access.owner'])->group(function () {
-            Route::post('/', 'storeBundle')->name('create.store');
-        	Route::get('/details', 'getBundleDetails')->name('details');
-            Route::post('/file', 'uploadFile')->name('file.store');
-            Route::delete('/file', 'deleteFile')->name('file.delete');
-            Route::post('/complete', 'completeBundle')->name('complete');
-            Route::delete('/delete', 'deleteBundle')->name('bundle.delete');
-        });
-    });
+Route::middleware(['can.upload'])->controller(WebController::class)->group(function () {
+    Route::get('/', 'homepage')->name('homepage');
+    Route::post('/new', 'newBundle')->name('bundle.new');
+    Route::get('/b/{bundle}', 'editBundle')->name('bundle.edit');
 });
 
 /**
 Download routes
 */
-Route::middleware(['access.guest'])->prefix('/bundle/{bundle}')->controller(DownloadController::class)->name('bundle.')->group(function () {
+Route::middleware(['access.guest'])->prefix('/d/{bundle}')->controller(DownloadController::class)->name('bundle.')->group(function () {
     Route::get('/preview', 'previewBundle')->name('preview');
     Route::get('/download', 'downloadZip')->name('zip.download');
 });
