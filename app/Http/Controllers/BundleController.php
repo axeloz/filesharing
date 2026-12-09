@@ -16,15 +16,9 @@ use App\Models\File;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 
-class UploadController extends Controller
+class BundleController extends Controller
 {
-    public function createBundle(Request $request, Bundle $bundle): View
-    {
-        return view('upload', [
-            'bundle_slug' => $bundle->slug,
-            'baseUrl'     => config('app.url')
-        ]);
-    }
+
 
     public function getBundleDetails(Bundle $bundle): JsonResponse
     {
@@ -34,6 +28,9 @@ class UploadController extends Controller
     // The upload form
     public function storeBundle(Request $request, Bundle $bundle): JsonResponse
     {
+    	// Disallow bundle modification once completed
+    	abort_if($bundle->completed, 422);
+
         try {
             $bundle->update([
                 'expiry'          => $request->expiry ?? null,
@@ -54,6 +51,8 @@ class UploadController extends Controller
 
     public function uploadFile(Request $request, Bundle $bundle): JsonResponse
     {
+    	// Disallow bundle modification once completed
+    	abort_if($bundle->completed, 422);
 
         // Validating form data
         $request->validate([
@@ -112,6 +111,9 @@ class UploadController extends Controller
 
     public function deleteFile(Request $request, Bundle $bundle): JsonResponse
     {
+    	// Disallow bundle modification once completed
+    	abort_if($bundle->completed, 422);
+
         $request->validate([
             'uuid'		=> 'required|uuid'
         ]);
@@ -140,9 +142,10 @@ class UploadController extends Controller
         }
     }
 
-
     public function completeBundle(Request $request, Bundle $bundle): JsonResponse
     {
+    	// Disallow bundle modification once completed
+    	abort_if($bundle->completed, 422);
 
         // Processing size
         $size = 0;
@@ -163,7 +166,7 @@ class UploadController extends Controller
             $bundle->fullsize		= $size;
             $bundle->preview_link	= route('bundle.preview', ['bundle' => $bundle, 'auth' => $bundle->preview_token]);
             $bundle->download_link	= route('bundle.zip.download', ['bundle' => $bundle, 'auth' => $bundle->preview_token]);
-            $bundle->deletion_link	= route('upload.bundle.delete', ['bundle' => $bundle]);
+            $bundle->deletion_link	= route('api.bundle.delete', ['bundle' => $bundle]);
             $bundle->save();
 
             return response()->json(new BundleResource($bundle));
