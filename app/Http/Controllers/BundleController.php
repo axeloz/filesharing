@@ -71,9 +71,7 @@ class BundleController extends Controller
                 $hash = sha1_file($request->file->getPathname());
 
                 $existing = $bundle->files->whereNotNull('hash')->where('hash', $hash)->count();
-                if (! empty($existing) && $existing > 0) {
-                    throw new Exception(__('app.duplicate-file'));
-                }
+                abort_if($existing > 0, 422, __('app.duplicate-file'));
             }
 
             $fullpath = $request->file('file')->storeAs(
