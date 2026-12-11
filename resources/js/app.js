@@ -5,12 +5,11 @@ window.Alpine = Alpine;
 import axios from 'axios';
 window.axios = axios;
 
-import moment from 'moment';
-import 'moment/locale/fr';
-moment.locale('fr');
+import moment from 'moment/min/moment-with-locales';
+const lang = document.getElementsByTagName('html')[0].getAttribute('lang');
+import(`moment/locale/${lang}`);
+moment.locale(lang);
 window.moment = moment;
-moment().format();
-
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 window.axios.defaults.headers.common['X-Upload-Auth'] = localStorage.getItem('owner_token');
