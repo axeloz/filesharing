@@ -78,22 +78,22 @@
 				@lang('app.preview-bundle')
 			</h2>
 
-			<div class="flex flex-wrap justify-between items-center text-xs">
+			<div class="flex flex-wrap justify-between items-center text-sm">
 				<p class="w-full px-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.upload-title')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.upload-title'):
 					</span>
 					<span x-text="metadata.title"></span>
 				</p>
 				<p class="w-1/2 px-1 mt-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.created-at')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.created-at'):
 					</span>
 					<span x-text="created_at"></span>
 				</p>
 				<p class="w-1/2 px-1 mt-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.upload-expiry')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.upload-expiry'):
 					</span>
 					<template x-if="expires_at">
 						<span x-text="expires_at"></span>
@@ -103,45 +103,45 @@
 					</template>
 				</p>
 				<p class="w-1/2 px-1 mt-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.files')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.files'):
 					</span>
 					<span x-text="Object.keys(metadata.files).length"></span>
 				</p>
 				<p class="w-1/2 px-1 mt-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.fullsize')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.fullsize'):
 					</span>
 					<span x-text="humanSize(metadata.fullsize)"></span>
 				</p>
 				<p class="w-1/2 px-1 mt-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.current-downloads')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.current-downloads'):
 					</span>
 					<span x-text="metadata.downloads"></span>
 				</p>
 				<p class="w-1/2 px-1 mt-1">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.max-downloads')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.max-downloads'):
 					</span>
 					<span x-text="metadata.max_downloads > 0 ? metadata.max_downloads : '∞'"></span>
 				</p>
 				<p class="w-full px-1 mt-1" x-show="metadata.description">
-					<span class="font-title text-xs text-primary uppercase mr-1">
-						@lang('app.upload-description')
+					<span class="font-title text-sm text-primary uppercase mr-1">
+						@lang('app.upload-description'):
 					</span>
 					<span x-html="metadata.description_html"></span>
 				</p>
 			</div>
 
 			<div>
-				<h2 class="font-title font-xs uppercase text-primary px-1 mt-5">Files</h2>
+				<h2 class="font-title font-sm uppercase text-primary px-1 mt-5">Files</h2>
 			</div>
 
-			<ul id="output" class="text-xs mt-1 max-h-32 overflow-y-scroll pb-3" x-show="Object.keys(metadata.files).length > 0">
+			<ul id="output" class="text-sm mt-1 max-h-32 overflow-y-scroll pb-3" x-show="Object.keys(metadata.files).length > 0">
 				<template x-for="f in metadata.files" :key="f.uuid">
-					<li class="leading-5 list-inside even:bg-gray-50 rounded px-2">
-						<p class="float-left w-9/12 overflow-hidden" x-text="f.original.substring(0, 40)"></p>
+					<li class="leading-5 list-inside even:bg-gray-50 rounded px-2 py-1">
+						<p class="float-left w-9/12 overflow-hidden" x-text="f.original.substring(0, 80)"></p>
 						<p class="float-right w-2/12 text-right" float-right text-xs" x-text="humanSize(f.filesize)"></p>
 						<span class="clear-both">&nbsp;</span>
 					</li>
