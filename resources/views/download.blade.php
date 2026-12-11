@@ -1,6 +1,6 @@
 @extends('layout')
 
-@section('page_title', $metadata['title'] ?? null)
+@section('page_title', $bundle['title'] ?? null)
 
 @push('scripts')
 <script>
