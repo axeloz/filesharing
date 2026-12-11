@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Exception;
 use App\Helpers\Auth;
 use App\Models\Bundle;
+use App\Helpers\Upload;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -45,7 +46,7 @@ class WebController extends Controller
                 'user_username'	=> $user->username ?? null,
                 'created_at'	=> time(),
                 'completed' 	=> false,
-                'expiry'		=> config('sharing.default-expiry', 86400),
+                'expiry'		=> Upload::getExpirySeconds(config('sharing.default_expiry', '1D')),
                 'expires_at'	=> null,
                 'password'  	=> null,
                 'slug'			=> 'b_' . Str::random(rand(35, 40)),

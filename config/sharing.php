@@ -17,7 +17,7 @@ return [
         '3M'    	=> 'three-months',
         '6M'    	=> 'six-months',
     ],
-    'default_expiry'		=> 86400, // 1 Day,
+    'default_expiry'		=> env('UPLOAD_DEFAULT_EXPIRY', '2W'),
 
 
     'anonymous_upload_allowed' => env('ANONYMOUS_UPLOAD_ALLOWED', false),
