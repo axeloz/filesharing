@@ -63,7 +63,7 @@ class BundleController extends Controller
         // Generating the file name
         $original   			= pathinfo($request->file->getClientOriginalName());
         $sanitized_filename		= preg_replace('/[^\w]/i', '', substr($original['filename'], 0, 30));
-        $sanitized_extension	= preg_replace('/[^\w]/', '', substr($original['extension'], 0, 6));
+        $sanitized_extension	= preg_replace('/[^\w]/i', '', substr($original['extension'], 0, 6));
         $filename 				= substr(sha1($sanitized_filename.microtime()), 0, mt_rand(20, 30));
 
         // Moving file to final destination
