@@ -61,8 +61,10 @@ class BundleController extends Controller
         ]);
 
         // Generating the file name
-        $original   = $request->file->getClientOriginalName();
-        $filename 	= substr(sha1($original.time()), 0, mt_rand(20, 30));
+        $original   			= pathinfo($request->file->getClientOriginalName());
+        $sanitized_filename		= preg_replace('/[^\w]/i', '', substr($original['filename'], 0, 30));
+        $sanitized_extension	= preg_replace('/[^\w]/', '', substr($original['extension'], 0, 6));
+        $filename 				= substr(sha1($sanitized_filename.microtime()), 0, mt_rand(20, 30));
 
         // Moving file to final destination
         try {
@@ -90,7 +92,7 @@ class BundleController extends Controller
             $file = new File([
                 'uuid'  				=> $request->uuid,
                 'bundle_slug'			=> $bundle->slug,
-                'original'  			=> $original,
+                'original'  			=> $sanitized_filename . '.' . $sanitized_extension,
                 'filesize'  			=> $size,
                 'fullpath'  			=> $fullpath,
                 'filename'				=> $filename,
